@@ -1,9 +1,8 @@
 import {
   "bobzhang/scheme-r6rs" @scheme_r6rs,
   "moonbitlang/core/env",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
 }
 
 pkgtype(kind: "executable")

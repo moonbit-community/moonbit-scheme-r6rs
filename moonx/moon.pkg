@@ -1,9 +1,8 @@
 import {
   "bobzhang/scheme-r6rs" @scheme_r6rs,
   "moonbitlang/core/argparse",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/stdio",
 }
 
 supported_targets = "wasm"
