@@ -61,8 +61,8 @@ fn parse_cli() -> CliParseResult {
 async fn read_program_source(source : InputSource) -> String {
   match source {
     Eval(source) => source
-    Stdin => @stdio.stdin.read_all().text()
-    File(path) => @fs.read_file(path).text()
+    Stdin => @stdio.stdin.text.read_all()
+    File(path) => @fs.read_text(path)
   }
 }
 
@@ -70,11 +70,12 @@ async fn read_program_source(source : InputSource) -> String {
 async fn eval_and_print(source : String) -> Unit {
   try @scheme_r6rs.eval_program(source) catch {
     err => {
-      @stdio.stderr.write("scheme: \{err}\n")
+      @stdio.stderr.text.write("scheme: \{err}\n")
       exit_process(1)
     }
   } noraise {
-    value => @stdio.stdout.write("\{@scheme_r6rs.value_to_string(value)}\n")
+    value =>
+      @stdio.stdout.text.write("\{@scheme_r6rs.value_to_string(value)}\n")
   }
 }
 
@@ -82,16 +83,16 @@ async fn eval_and_print(source : String) -> Unit {
 async fn main {
   match parse_cli() {
     Error(message) => {
-      @stdio.stderr.write(message)
+      @stdio.stderr.text.write(message)
       if !message.has_suffix("\n") {
-        @stdio.stderr.write("\n")
+        @stdio.stderr.text.write("\n")
       }
       exit_process(2)
     }
     Run(input) => {
       let source = read_program_source(input) catch {
         err => {
-          @stdio.stderr.write("scheme: \{err}\n")
+          @stdio.stderr.text.write("scheme: \{err}\n")
           exit_process(1)
           return
         }

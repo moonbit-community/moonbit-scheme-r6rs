@@ -4,7 +4,6 @@ version = "0.1.3"
 
 import {
   "bobzhang/scheme-r6rs@0.1.3",
-  "moonbitlang/async@0.22.4",
 }
 
 license = "MIT"
