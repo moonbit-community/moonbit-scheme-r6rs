@@ -72,9 +72,10 @@
 /// Out of scope for now: full numeric tower.
 
 ///|
+#derive(Debug, Eq)
 pub(all) suberror ParseError {
   ParseError(String)
-} derive(Debug, Eq)
+}
 
 ///|
 pub extend ParseError with @debug.Debug::{to_repr}
@@ -83,9 +84,10 @@ pub extend ParseError with @debug.Debug::{to_repr}
 pub extend ParseError with Eq::{not_equal, equal}
 
 ///|
+#derive(Debug, Eq)
 pub(all) suberror EvalError {
   EvalError(String)
-} derive(Debug, Eq)
+}
 
 ///|
 pub extend EvalError with @debug.Debug::{to_repr}
@@ -122,6 +124,7 @@ pub(all) enum Datum {
 /// Primitive procedures provided by the base environment.
 
 ///|
+#derive(Eq)
 pub(all) enum Primitive {
   Add
   Sub
@@ -504,7 +507,7 @@ pub(all) enum Primitive {
   ImplementationRestrictionViolation
   UndefinedViolation
   SyntaxViolation
-} derive(Eq)
+}
 
 ///|
 pub extend Primitive with Eq::{not_equal, equal}
