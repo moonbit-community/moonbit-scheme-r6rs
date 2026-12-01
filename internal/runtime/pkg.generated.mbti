@@ -10,13 +10,13 @@ pub fn datum_unlabel(@core.Datum) -> @core.Datum
 
 pub fn enum_set_from_names(Array[String], Array[String]) -> @core.EnumSet raise @core.EvalError
 
-pub fn enum_set_index_of(Array[String], String) -> Int?
+pub fn enum_set_index_of(Array[String], String) -> Int32?
 
 pub fn enum_set_member_by_name(@core.EnumSet, String) -> Bool
 
 pub fn enum_set_universe_equal(@core.EnumSet, @core.EnumSet) -> Bool
 
-pub fn env_binding_id_optional(Array[Map[String, @core.Binding]], String) -> Int?
+pub fn env_binding_id_optional(Array[Map[String, @core.Binding]], String) -> Int32?
 
 pub fn env_clone(Array[Map[String, @core.Binding]]) -> Array[Map[String, @core.Binding]]
 
@@ -46,7 +46,7 @@ pub fn lookup_library(String) -> Map[String, @core.Binding]?
 
 pub fn lookup_record_type_descriptor(String) -> @core.RecordTypeDescriptor?
 
-pub fn lookup_record_type_descriptor_by_id(Int) -> @core.RecordTypeDescriptor?
+pub fn lookup_record_type_descriptor_by_id(Int32) -> @core.RecordTypeDescriptor?
 
 pub fn lookup_record_type_descriptor_by_uid(String) -> @core.RecordTypeDescriptor?
 
@@ -74,7 +74,7 @@ pub fn make_record_type_descriptor(@core.RecordType, @core.RecordConstructorDesc
 
 pub fn new_output_string_port() -> @core.Port
 
-pub fn next_syntax_context() -> Int
+pub fn next_syntax_context() -> Int32
 
 pub fn port_get_output_string(@core.Port) -> String
 
@@ -98,9 +98,9 @@ pub fn strip_syntax_datum(@core.Datum) -> @core.Datum
 
 pub fn symbol_name(@core.Datum) -> String?
 
-pub fn syntax_add_scope(@core.Datum, Int) -> @core.Datum
+pub fn syntax_add_scope(@core.Datum, Int32) -> @core.Datum
 
-pub fn syntax_wrap_root(@core.Datum, Array[Int]) -> @core.Datum
+pub fn syntax_wrap_root(@core.Datum, Array[Int32]) -> @core.Datum
 
 pub fn value_to_string(@core.Value) -> String
 

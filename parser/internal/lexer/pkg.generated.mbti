@@ -13,13 +13,13 @@ import {
 // Types and methods
 pub struct Reader {
   chars : Array[Char]
-  mut pos : Int
+  mut pos : Int32
   mut fold_case : Bool
-  labels : Map[Int, @ref.Ref[@core.Datum]]
+  labels : Map[Int32, @ref.Ref[@core.Datum]]
 }
 pub fn Reader::is_ellipsis_start(Self) -> Bool
-pub fn Reader::label_get(Self, Int) -> @ref.Ref[@core.Datum]?
-pub fn Reader::label_set(Self, Int, @ref.Ref[@core.Datum]) -> Unit
+pub fn Reader::label_get(Self, Int32) -> @ref.Ref[@core.Datum]?
+pub fn Reader::label_set(Self, Int32, @ref.Ref[@core.Datum]) -> Unit
 pub fn Reader::new(String) -> Self
 pub fn Reader::next(Self) -> Char?
 pub fn Reader::peek(Self) -> Char?
