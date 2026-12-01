@@ -10,9 +10,10 @@ import {
 // Values
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror EvalError {
   EvalError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn EvalError::equal(Self, Self) -> Bool
 pub fn EvalError::not_equal(Self, Self) -> Bool
 pub fn EvalError::output(Self, &Logger) -> Unit
@@ -20,9 +21,10 @@ pub fn EvalError::to_repr(Self) -> @debug.Repr
 pub fn EvalError::to_string(Self) -> String
 pub impl Show for EvalError
 
+#derive(Eq, @debug.Debug)
 pub(all) suberror ParseError {
   ParseError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn ParseError::equal(Self, Self) -> Bool
 pub fn ParseError::not_equal(Self, Self) -> Bool
 pub fn ParseError::output(Self, &Logger) -> Unit
@@ -32,11 +34,11 @@ pub impl Show for ParseError
 
 // Types and methods
 pub struct Binding {
-  id : Int
+  id : Int32
   value : Value
 }
-pub fn Binding::id(Self) -> Int
-pub fn Binding::new(Int, Value) -> Self
+pub fn Binding::id(Self) -> Int32
+pub fn Binding::new(Int32, Value) -> Self
 pub fn Binding::value(Self) -> Value
 
 pub struct CaseClause {
@@ -47,79 +49,79 @@ pub struct CaseClause {
 pub fn CaseClause::new(Array[String], String?, Array[Datum]) -> Self
 
 pub struct CaseClosure {
-  id : Int
+  id : Int32
   clauses : Array[CaseClause]
   env : Array[Map[String, Binding]]
 }
-pub fn CaseClosure::new(Int, Array[CaseClause], Array[Map[String, Binding]]) -> Self
+pub fn CaseClosure::new(Int32, Array[CaseClause], Array[Map[String, Binding]]) -> Self
 
 pub struct Closure {
-  id : Int
+  id : Int32
   params : Array[String]
   rest : String?
   body : Array[Datum]
   env : Array[Map[String, Binding]]
 }
-pub fn Closure::new(Int, Array[String], String?, Array[Datum], Array[Map[String, Binding]]) -> Self
+pub fn Closure::new(Int32, Array[String], String?, Array[Datum], Array[Map[String, Binding]]) -> Self
 
 pub struct Condition {
-  id : Int
+  id : Int32
   components : Array[Record]
 }
-pub fn Condition::new(Int, Array[Record]) -> Self
+pub fn Condition::new(Int32, Array[Record]) -> Self
 
 pub struct ConditionProc {
-  id : Int
+  id : Int32
   kind : ConditionProcKind
 }
-pub fn ConditionProc::new(Int, ConditionProcKind) -> Self
+pub fn ConditionProc::new(Int32, ConditionProcKind) -> Self
 
 pub(all) enum ConditionProcKind {
   Predicate(RecordType)
-  Accessor(RecordType, Int)
+  Accessor(RecordType, Int32)
 }
 
 pub struct Continuation {
-  id : Int
+  id : Int32
   kont : Kont
   handlers : Array[Value]
   winds : Array[Winder]
 }
-pub fn Continuation::new(Int, Kont, Array[Value], Array[Winder]) -> Self
+pub fn Continuation::new(Int32, Kont, Array[Value], Array[Winder]) -> Self
 
 pub(all) enum Datum {
   Nil
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   BigInt(@bigint.BigInt)
-  Rat(Int, Int)
+  Rat(Int32, Int32)
   BigRat(@bigint.BigInt, @bigint.BigInt)
   Float(Float)
   Complex(@ref.Ref[Datum], @ref.Ref[Datum])
-  Label(Int, @ref.Ref[Datum])
+  Label(Int32, @ref.Ref[Datum])
   Char(Char)
   String(@ref.Ref[String])
   Symbol(String)
   Pair(@ref.Ref[Datum], @ref.Ref[Datum])
   Vector(Array[Datum])
-  ByteVector(Array[Int])
+  ByteVector(Array[Int32])
   Record(Record)
   Condition(Condition)
   Value(Value)
 }
 
 pub struct EnumSet {
-  id : Int
+  id : Int32
   universe : Array[String]
   members : Array[Bool]
 }
-pub fn EnumSet::new(Int, Array[String], Array[Bool]) -> Self
+pub fn EnumSet::new(Int32, Array[String], Array[Bool]) -> Self
 
 pub struct EnumSetProc {
-  id : Int
+  id : Int32
   kind : EnumSetProcKind
 }
-pub fn EnumSetProc::new(Int, EnumSetProcKind) -> Self
+pub fn EnumSetProc::new(Int32, EnumSetProcKind) -> Self
 
 pub(all) enum EnumSetProcKind {
   Constructor(EnumSet)
@@ -127,10 +129,10 @@ pub(all) enum EnumSetProcKind {
 }
 
 pub struct EvalEnv {
-  id : Int
+  id : Int32
   env : Array[Map[String, Binding]]
 }
-pub fn EvalEnv::new(Int, Array[Map[String, Binding]]) -> Self
+pub fn EvalEnv::new(Int32, Array[Map[String, Binding]]) -> Self
 
 pub struct Formals {
   params : Array[String]
@@ -139,14 +141,14 @@ pub struct Formals {
 pub fn Formals::new(Array[String], String?) -> Self
 
 pub struct GuardHandler {
-  id : Int
+  id : Int32
   name : String
   clauses : Array[Datum]
   env : Array[Map[String, Binding]]
   resume_value : Value
   handlers : Array[Value]
 }
-pub fn GuardHandler::new(Int, String, Array[Datum], Array[Map[String, Binding]], Value, Array[Value]) -> Self
+pub fn GuardHandler::new(Int32, String, Array[Datum], Array[Map[String, Binding]], Value, Array[Value]) -> Self
 
 pub struct GuardInfo {
   condition : Value
@@ -158,13 +160,13 @@ pub struct GuardInfo {
 pub fn GuardInfo::new(Value, Value, Array[Value], Kont, Bool) -> Self
 
 pub struct Hashtable {
-  id : Int
+  id : Int32
   mutable : Bool
   equiv : HashtableEquiv
   hash : Value?
   entries : @ref.Ref[Array[HashtableEntry]]
 }
-pub fn Hashtable::new(Int, Bool, HashtableEquiv, Value?, Array[HashtableEntry]) -> Self
+pub fn Hashtable::new(Int32, Bool, HashtableEquiv, Value?, Array[HashtableEntry]) -> Self
 
 pub struct HashtableEntry {
   key : Value
@@ -199,17 +201,17 @@ pub(all) enum Kont {
   Or(Array[Datum], Array[Map[String, Binding]], Kont)
   Cond(Array[Datum], Array[Datum], Array[Map[String, Binding]], Kont)
   CondArrow(Value, Kont)
-  Let(Array[(String, Datum)], Int, Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
-  LetStar(Array[(String, Datum)], Int, Array[Map[String, Binding]], Array[Datum], Kont)
-  LetRec(Array[(String, Datum)], Int, Array[Map[String, Binding]], Array[Datum], Kont)
-  LetRecInit(Array[(String, Datum)], Int, Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
-  LetValues(Array[(Formals, Datum)], Int, Array[Array[(String, Value)]], Array[Map[String, Binding]], Array[Datum], Kont)
-  LetStarValues(Array[(Formals, Datum)], Int, Array[Map[String, Binding]], Array[Datum], Kont)
+  Let(Array[(String, Datum)], Int32, Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
+  LetStar(Array[(String, Datum)], Int32, Array[Map[String, Binding]], Array[Datum], Kont)
+  LetRec(Array[(String, Datum)], Int32, Array[Map[String, Binding]], Array[Datum], Kont)
+  LetRecInit(Array[(String, Datum)], Int32, Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
+  LetValues(Array[(Formals, Datum)], Int32, Array[Array[(String, Value)]], Array[Map[String, Binding]], Array[Datum], Kont)
+  LetStarValues(Array[(Formals, Datum)], Int32, Array[Map[String, Binding]], Array[Datum], Kont)
   DefineValues(Formals, Array[Map[String, Binding]], Kont)
   SyntaxCase(Array[Datum], Array[Map[String, Binding]], Kont)
-  ParameterizeParam(Array[(Datum, Datum)], Int, Array[Parameter], Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
-  ParameterizeValue(Array[(Datum, Datum)], Int, Array[Parameter], Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
-  ParameterizeConvert(Array[(Datum, Datum)], Int, Array[Parameter], Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
+  ParameterizeParam(Array[(Datum, Datum)], Int32, Array[Parameter], Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
+  ParameterizeValue(Array[(Datum, Datum)], Int32, Array[Parameter], Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
+  ParameterizeConvert(Array[(Datum, Datum)], Int32, Array[Parameter], Array[Value], Array[Map[String, Binding]], Array[Datum], Kont)
   MakeParameter(Value, Kont)
   SetParameter(Parameter, Kont)
   GuardResult(GuardInfo)
@@ -223,8 +225,8 @@ pub(all) enum Kont {
   RecordProtocolNResult(RecordType, Kont)
   DefineRecordType(String, String, RecordType, Array[RecordFieldBinding], Array[Map[String, Binding]], Kont)
   DefineConditionType(String, String, RecordType, Array[RecordFieldBinding], Array[Map[String, Binding]], Kont)
-  HashtableFindResult(Hashtable, Value, Int, HashtableOp, Kont)
-  HashtableUpdateApply(Hashtable, Value, Int, Bool, Kont)
+  HashtableFindResult(Hashtable, Value, Int32, HashtableOp, Kont)
+  HashtableUpdateApply(Hashtable, Value, Int32, Bool, Kont)
   MapStep(Value, Array[Datum], Array[Datum], Bool, Kont)
   VectorMapFinalize(Kont)
   StringMapFinalize(Kont)
@@ -251,22 +253,23 @@ pub struct ParamBinding {
 pub fn ParamBinding::new(Parameter, Value, Value) -> Self
 
 pub struct Parameter {
-  id : Int
+  id : Int32
   value : @ref.Ref[Value]
   converter : Value?
 }
-pub fn Parameter::new(Int, Value, Value?) -> Self
+pub fn Parameter::new(Int32, Value, Value?) -> Self
 
 pub struct Port {
-  id : Int
+  id : Int32
   kind : PortKind
 }
-pub fn Port::new_output_string(Int, String) -> Self
+pub fn Port::new_output_string(Int32, String) -> Self
 
 pub enum PortKind {
   OutputString(@ref.Ref[String])
 }
 
+#derive(Eq)
 pub(all) enum Primitive {
   Add
   Sub
@@ -649,15 +652,15 @@ pub(all) enum Primitive {
   ImplementationRestrictionViolation
   UndefinedViolation
   SyntaxViolation
-} derive(Eq)
+}
 pub fn Primitive::equal(Self, Self) -> Bool
 pub fn Primitive::not_equal(Self, Self) -> Bool
 
 pub struct Promise {
-  id : Int
+  id : Int32
   state : @ref.Ref[PromiseState]
 }
-pub fn Promise::new(Int, PromiseState) -> Self
+pub fn Promise::new(Int32, PromiseState) -> Self
 
 pub(all) enum PromiseState {
   Thunk(Value)
@@ -665,19 +668,19 @@ pub(all) enum PromiseState {
 }
 
 pub struct Record {
-  id : Int
+  id : Int32
   record_type : RecordType
   fields : Array[@ref.Ref[Value]]
 }
-pub fn Record::new(Int, RecordType, Array[Value]) -> Self
+pub fn Record::new(Int32, RecordType, Array[Value]) -> Self
 
 pub struct RecordConstructorDescriptor {
-  id : Int
+  id : Int32
   record_type : RecordType
   parent_desc : RecordConstructorDescriptor?
   protocol : Value?
 }
-pub fn RecordConstructorDescriptor::new(Int, RecordType, Self?, Value?) -> Self
+pub fn RecordConstructorDescriptor::new(Int32, RecordType, Self?, Value?) -> Self
 
 pub struct RecordField {
   name : String
@@ -687,31 +690,31 @@ pub fn RecordField::new(String, Bool) -> Self
 
 pub struct RecordFieldBinding {
   accessor : String
-  index : Int
+  index : Int32
   mutator : String?
 }
 pub fn RecordFieldBinding::accessor(Self) -> String
-pub fn RecordFieldBinding::index(Self) -> Int
+pub fn RecordFieldBinding::index(Self) -> Int32
 pub fn RecordFieldBinding::mutator(Self) -> String?
-pub fn RecordFieldBinding::new(String, Int, String?) -> Self
+pub fn RecordFieldBinding::new(String, Int32, String?) -> Self
 
 pub struct RecordProc {
-  id : Int
+  id : Int32
   kind : RecordProcKind
 }
-pub fn RecordProc::new(Int, RecordProcKind) -> Self
+pub fn RecordProc::new(Int32, RecordProcKind) -> Self
 
 pub(all) enum RecordProcKind {
   Constructor(RecordType)
   Predicate(RecordType)
-  Accessor(RecordType, Int)
-  Mutator(RecordType, Int)
+  Accessor(RecordType, Int32)
+  Mutator(RecordType, Int32)
   ProtocolN(RecordType, RecordConstructorDescriptor)
   ProtocolP(RecordType, Array[Value])
 }
 
 pub struct RecordType {
-  id : Int
+  id : Int32
   name : String
   parent : RecordType?
   is_sealed : Bool
@@ -719,21 +722,21 @@ pub struct RecordType {
   uid : String?
   fields : Array[RecordField]
 }
-pub fn RecordType::new(Int, String, Self?, Bool, Bool, String?, Array[RecordField]) -> Self
+pub fn RecordType::new(Int32, String, Self?, Bool, Bool, String?, Array[RecordField]) -> Self
 
 pub struct RecordTypeDescriptor {
-  id : Int
+  id : Int32
   record_type : RecordType
   constructor_desc : RecordConstructorDescriptor
 }
-pub fn RecordTypeDescriptor::new(Int, RecordType, RecordConstructorDescriptor) -> Self
+pub fn RecordTypeDescriptor::new(Int32, RecordType, RecordConstructorDescriptor) -> Self
 
 pub struct SyntaxObject {
   datum : Datum
-  scopes : Array[Int]
-  binding_id : Int?
+  scopes : Array[Int32]
+  binding_id : Int32?
 }
-pub fn SyntaxObject::new(Datum, Array[Int], Int?) -> Self
+pub fn SyntaxObject::new(Datum, Array[Int32], Int32?) -> Self
 
 pub struct SyntaxRule {
   pattern : Datum
@@ -814,11 +817,11 @@ pub(all) enum WindAction {
 }
 
 pub struct Winder {
-  id : Int
+  id : Int32
   kind : WinderKind
 }
-pub fn Winder::new_params(Int, Array[ParamBinding]) -> Self
-pub fn Winder::new_proc(Int, Value, Value) -> Self
+pub fn Winder::new_params(Int32, Array[ParamBinding]) -> Self
+pub fn Winder::new_proc(Int32, Value, Value) -> Self
 
 pub enum WinderKind {
   Proc(Value, Value)
