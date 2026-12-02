@@ -894,7 +894,7 @@ fn eval_expr_impl(
             record_type,
             bindings,
             env,
-            next
+            next,
           ) => {
             let ctor_value = expect_single(value)
             if !@runtime.is_procedure_value(ctor_value) {
@@ -938,7 +938,7 @@ fn eval_expr_impl(
             record_type,
             bindings,
             env,
-            next
+            next,
           ) => {
             let ctor_value = expect_single(value)
             if !@runtime.is_procedure_value(ctor_value) {

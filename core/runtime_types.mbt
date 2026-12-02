@@ -252,7 +252,7 @@ pub(all) enum Kont {
     Array[Value],
     Env,
     Array[Datum],
-    Kont
+    Kont,
   )
   LetValues(
     Array[(Formals, Datum)],
@@ -260,7 +260,7 @@ pub(all) enum Kont {
     Array[Array[(String, Value)]],
     Env,
     Array[Datum],
-    Kont
+    Kont,
   )
   LetStarValues(Array[(Formals, Datum)], Int32, Env, Array[Datum], Kont)
   DefineValues(Formals, Env, Kont)
@@ -272,7 +272,7 @@ pub(all) enum Kont {
     Array[Value],
     Env,
     Array[Datum],
-    Kont
+    Kont,
   )
   ParameterizeValue(
     Array[(Datum, Datum)],
@@ -281,7 +281,7 @@ pub(all) enum Kont {
     Array[Value],
     Env,
     Array[Datum],
-    Kont
+    Kont,
   )
   ParameterizeConvert(
     Array[(Datum, Datum)],
@@ -290,7 +290,7 @@ pub(all) enum Kont {
     Array[Value],
     Env,
     Array[Datum],
-    Kont
+    Kont,
   )
   MakeParameter(Value, Kont)
   SetParameter(Parameter, Kont)
@@ -309,7 +309,7 @@ pub(all) enum Kont {
     RecordType,
     Array[RecordFieldBinding],
     Env,
-    Kont
+    Kont,
   )
   DefineConditionType(
     String,
@@ -317,7 +317,7 @@ pub(all) enum Kont {
     RecordType,
     Array[RecordFieldBinding],
     Env,
-    Kont
+    Kont,
   )
   HashtableFindResult(Hashtable, Value, Int32, HashtableOp, Kont)
   HashtableUpdateApply(Hashtable, Value, Int32, Bool, Kont)
